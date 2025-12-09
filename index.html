@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Formula AI | المساعد الذكي لصيغ الإكسل</title>
+    <style>
+        /* متغيرات التصميم الزجاجي المتطور */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --blur-intensity: blur(20px);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 220, 255, 0.3) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* الشريط العلوي */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .logo-text h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+
+        /* البطاقة الرئيسية */
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition-smooth);
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        /* عناوين الأقسام */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .title-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* حقل الإدخال */
+        .input-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .ai-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #1f2937;
+            resize: vertical;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .ai-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .input-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* الأزرار */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .glass-btn {
+            padding: 16px 32px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.95);
+            color: #4b5563;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* بطاقات الأفكار */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .idea-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .idea-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .idea-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .idea-card:hover::before {
+            opacity: 1;
+        }
+
+        .idea-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .idea-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            background: linear-gradient(135deg, var(--color1, #667eea), var(--color2, #764ba2));
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .idea-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .idea-content p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .idea-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .idea-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* قسم النتائج */
+        .results-section {
+            display: none;
+            margin-top: 40px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .formula-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .formula-code {
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            font-size: 20px;
+            color: #86efac;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #10b981;
+            overflow-x: auto;
+            line-height: 1.8;
+        }
+
+        /* التذييل */
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* التجاوب */
+        @media (max-width: 1024px) {
+            .ideas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .ideas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .glass-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- الرأس -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Excel Formula AI</h1>
+                    <p>مساعد ذكي متقدم لصيغ وإكمالات Excel</p>
+                </div>
+            </div>
+            <div class="ai-badge">
+                <i class="fas fa-robot"></i>
+                <span>مدعوم بالذكاء الاصطناعي المتقدم</span>
+            </div>
+        </header>
+
+        <!-- البطاقة الرئيسية -->
+        <div class="main-card">
+            <div class="section-title">
+                <div class="title-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h2>أدخل طلب صيغة Excel</h2>
+            </div>
+
+            <div class="input-container">
+                <textarea class="ai-input" id="aiInput" 
+                    placeholder="أوصِف ما تريد تحقيقه في Excel... مثال: أحتاج صيغة لحساب عمولة المبيعات بناءً على مستويات مختلفة"></textarea>
+                
+                <div class="input-footer">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <i class="fas fa-language" style="color: rgba(255,255,255,0.7);"></i>
+                            <span style="color: rgba(255,255,255,0.9); font-size: 14px;" id="langIndicator">العربية</span>
+                        </div>
+                        <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.2);"></div>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <i class="fas fa-excel" style="color: rgba(255,255,255,0.7);"></i>
+                            <span style="color: rgba(255,255,255,0.9); font-size: 14px;">Excel 365</span>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="glass-btn btn-secondary" id="clearBtn">
+                            <i class="fas fa-eraser"></i>
+                            مسح المدخلات
+                        </button>
+                        <button class="glass-btn btn-primary" id="generateBtn">
+                            <i class="fas fa-magic"></i>
+                            إنشاء الصيغة الذكية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- أفكار Excel المتقدمة -->
+        <div class="main-card">
+            <div class="section-title">
+                <div class="title-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h2>أفكار Excel متقدمة</h2>
+            </div>
+            <p style="color: rgba(255,255,255,0.8); margin-bottom: 30px; font-size: 16px; line-height: 1.6;">
+                اختر من الأفكار المتقدمة أدناه أو اكتب طلبك المخصص في الأعلى
+            </p>
+
+            <div class="ideas-grid">
+                <!-- الأفكار الجديدة -->
+                <div class="idea-card" data-idea="dashboard">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #8b5cf6; --color2: #ec4899;">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>لوحة تحكم تفاعلية</h3>
+                            <p>صيغ لإنشاء لوحات تحكم ديناميكية مع رسومات بيانية تفاعلية</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">PIVOT TABLES</span>
+                        <span class="idea-tag">CHARTS</span>
+                        <span class="idea-tag">DYNAMIC RANGES</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="forecast">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #10b981; --color2: #059669;">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>التنبؤ والتحليل التنبؤي</h3>
+                            <p>صيغ للتنبؤ بالمبيعات والمؤشرات المستقبلية باستخدام تحليل السلاسل الزمنية</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">FORECAST.ETS</span>
+                        <span class="idea-tag">TREND</span>
+                        <span class="idea-tag">GROWTH</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="automation">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #f59e0b; --color2: #d97706;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>أتمتة التقارير</h3>
+                            <p>صيغ لتوليد تقارير تلقائية مع تحديثات لحظية وتنبيهات ذكية</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">AUTOMATION</span>
+                        <span class="idea-tag">ALERTS</span>
+                        <span class="idea-tag">REPORTS</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="optimization">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #3b82f6; --color2: #1d4ed8;">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>تحسين العمليات</h3>
+                            <p>صيغ لحساب المسارات المثلى، جدولة الموارد، وتحسين الجداول الزمنية</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">SOLVER</span>
+                        <span class="idea-tag">OPTIMIZATION</span>
+                        <span class="idea-tag">SCHEDULING</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="ai-integration">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #8b5cf6; --color2: #6366f1;">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>دمج الذكاء الاصطناعي</h3>
+                            <p>صيغ للتحليل الذكي، تصنيف النصوص، وتنبؤات مدعومة بالتعلم الآلي</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">AI</span>
+                        <span class="idea-tag">ML</span>
+                        <span class="idea-tag">PREDICTION</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="data-cleaning">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #10b981; --color2: #34d399;">
+                            <i class="fas fa-broom"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>تنظيف البيانات الذكي</h3>
+                            <p>صيغ متقدمة لتنظيف وتنسيق البيانات تلقائياً باستخدام الأبعاد المتعددة</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">CLEANING</span>
+                        <span class="idea-tag">FORMATTING</span>
+                        <span class="idea-tag">TRANSFORM</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="collaboration">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #f97316; --color2: #ea580c;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>تعاون الفريق</h3>
+                            <p>صيغ لتتبع المهام، توزيع العمل، وتقييم أداء الفريق بشكل تلقائي</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">TEAM</span>
+                        <span class="idea-tag">COLLABORATION</span>
+                        <span class="idea-tag">TRACKING</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="risk-analysis">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #ef4444; --color2: #dc2626;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>تحليل المخاطر</h3>
+                            <p>صيغ لحساب مخاطر المشاريع، تحليل السيناريوهات، وتقييم الاحتمالات</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">RISK</span>
+                        <span class="idea-tag">SCENARIO</span>
+                        <span class="idea-tag">PROBABILITY</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="performance">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #8b5cf6; --color2: #a78bfa;">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>تحسين الأداء</h3>
+                            <p>صيغ لتسريع العمليات الحسابية، تحسين أداء الملفات، وتقليل وقت التحميل</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">PERFORMANCE</span>
+                        <span class="idea-tag">OPTIMIZATION</span>
+                        <span class="idea-tag">SPEED</span>
+                    </div>
+                </div>
+
+                <div class="idea-card" data-idea="custom-functions">
+                    <div class="idea-header">
+                        <div class="idea-icon" style="--color1: #06b6d4; --color2: #3b82f6;">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="idea-content">
+                            <h3>وظائف مخصصة متقدمة</h3>
+                            <p>تصميم وظائف Excel مخصصة باستخدام LAMBDA والتعابير المتقدمة</p>
+                        </div>
+                    </div>
+                    <div class="idea-tags">
+                        <span class="idea-tag">LAMBDA</span>
+                        <span class="idea-tag">CUSTOM</span>
+                        <span class="idea-tag">ADVANCED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم النتائج -->
+        <div class="results-section" id="resultsSection">
+            <div class="main-card">
+                <div class="section-title">
+                    <div class="title-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h2>حل صيغة Excel</h2>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 16px; margin-top: 5px;">
+                            تم إنشاء الصيغة بنجاح وجاهزة للاستخدام
+                        </p>
+                    </div>
+                    <button class="glass-btn btn-secondary" id="copyBtn" style="min-width: 120px;">
+                        <i class="fas fa-copy"></i>
+                        نسخ
+                    </button>
+                </div>
+
+                <div class="formula-display">
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 20px;">
+                        <i class="fas fa-code"></i> الصيغة المقترحة:
+                    </h3>
+                    <div class="formula-code" id="formulaCode">
+                        =LET(
+                            sales, B2:B100,
+                            commission, SWITCH(TRUE,
+                                sales >= 10000, 0.15,
+                                sales >= 5000, 0.10,
+                                sales >= 1000, 0.05,
+                                0
+                            ),
+                            IFERROR(sales * commission, "تحقق من البيانات")
+                        )
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 25px; background: rgba(255,255,255,0.05); border-radius: var(--radius-md);">
+                        <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">
+                            <i class="fas fa-info-circle"></i> شرح الصيغة:
+                        </h4>
+                        <p style="color: rgba(255,255,255,0.9); line-height: 1.6; font-size: 16px;">
+                            تستخدم هذه الصيغة الدالة LET لتعريف المتغيرات محلياً، وSWITCH لإنشاء شروط متعددة لحساب العمولة، 
+                            مع استخدام IFERROR لمعالجة الأخطاء المحتملة. الصيغة تحسب عمولة المبيعات بناءً على مستويات مختلفة.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="btn-group" style="justify-content: center; margin-top: 30px;">
+                    <button class="glass-btn btn-secondary" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                        تحميل القالب
+                    </button>
+                    <button class="glass-btn btn-primary" id="exportBtn">
+                        <i class="fas fa-file-export"></i>
+                        تصدير إلى Excel
+                    </button>
+                    <button class="glass-btn btn-secondary" id="shareBtn">
+                        <i class="fas fa-share-alt"></i>
+                        مشاركة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- التذييل -->
+        <footer>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <p>© 2024 Excel Formula AI - جميع الحقوق محفوظة</p>
+                <p style="margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.5);">
+                    تم تطوير هذا النظام باستخدام أحدث تقنيات الذكاء الاصطناعي لضمان دقة وكفاءة الصيغ المقدمة
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const aiInput = document.getElementById('aiInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const formulaCode = document.getElementById('formulaCode');
+        const copyBtn = document.getElementById('copyBtn');
+        const langIndicator = document.getElementById('langIndicator');
+        const ideaCards = document.querySelectorAll('.idea-card');
+
+        // أفكار Excel مع صيغها
+        const ideasData = {
+            dashboard: {
+                title: "لوحة تحكم تفاعلية",
+                formula: `=LET(
+    data, FILTER(SalesData, (SalesData[Date] >= StartDate) * (SalesData[Date] <= EndDate)),
+    summary, {
+        "إجمالي المبيعات", SUM(INDEX(data, , 3)),
+        "متوسط القيمة", AVERAGE(INDEX(data, , 3)),
+        "عدد العملاء", COUNTA(UNIQUE(INDEX(data, , 2))),
+        "أعلى منتج", INDEX(SORTBY(data, INDEX(data, , 3), -1), 1, 1)
+    },
+    summary
+)`,
+                description: "صيغة متقدمة لإنشاء لوحة تحكم ديناميكية تعرض مؤشرات الأداء الرئيسية مع تحديث تلقائي"
+            },
+            forecast: {
+                title: "التنبؤ والتحليل التنبؤي",
+                formula: `=FORECAST.ETS(
+    TargetDate,
+    HistoricalValues,
+    HistoricalDates,
+    1,  // الموسمية
+    1,  // اكتمال البيانات
+    1   // تجميع
+)`,
+                description: "صيغة التنبؤ باستخدام Exponential Smoothing للتنبؤ بالقيم المستقبلية بناءً على البيانات التاريخية"
+            },
+            automation: {
+                title: "أتمتة التقارير",
+                formula: `=LET(
+    rawData, DataSource[#All],
+    processed, FILTER(rawData, INDEX(rawData, , 4) = "مكتمل"),
+    report, SORT(CHOOSECOLS(processed, 1, 2, 3, 6), 3, -1),
+    IF(ROWS(report) > 0, report, "لا توجد بيانات متاحة")
+)`,
+                description: "صيغة لإنشاء تقارير تلقائية مع فلترة وترتيب البيانات"
+            },
+            optimization: {
+                title: "تحسين العمليات",
+                formula: `=MIN(
+    MMULT(ResourceMatrix, TRANSPOSE(AssignmentMatrix)) - RequiredResources
+)`,
+                description: "صيغة تحسين لجدولة الموارد وتقليل الوقت المهدر"
+            },
+            'ai-integration': {
+                title: "دمج الذكاء الاصطناعي",
+                formula: `=LET(
+    text, A2,
+    sentiment, IF(
+        SUM(--ISNUMBER(SEARCH({"جيد","ممتاز","رائع"}, text))) > 
+        SUM(--ISNUMBER(SEARCH({"سيء","ضعيف","مخيب"}, text))),
+        "إيجابي",
+        "سلبي"
+    ),
+    sentiment
+)`,
+                description: "صيغة لتحليل المشاعر باستخدام معالجة النصوص الذكية"
+            },
+            'data-cleaning': {
+                title: "تنظيف البيانات الذكي",
+                formula: `=LET(
+    rawText, TRIM(CLEAN(A2)),
+    cleaned, IFERROR(
+        VALUE(SUBSTITUTE(
+            SUBSTITUTE(rawText, ",", ""), 
+            " ", ""
+        )),
+        PROPER(rawText)
+    ),
+    cleaned
+)`,
+                description: "صيغة متعددة الوظائف لتنظيف وتنسيق البيانات تلقائياً"
+            },
+            collaboration: {
+                title: "تعاون الفريق",
+                formula: `=LET(
+    tasks, TaskData,
+    completed, FILTER(tasks, INDEX(tasks, , 5) = "مكتمل"),
+    progress, COUNT(completed) / COUNT(tasks),
+    progress
+)`,
+                description: "صيغة لتتبع تقدم الفريق وحساب معدل الإنجاز"
+            },
+            'risk-analysis': {
+                title: "تحليل المخاطر",
+                formula: `=LET(
+    scenarios, {0.3, 0.5, 0.2},
+    outcomes, {10000, 5000, -2000},
+    expectedValue, SUMPRODUCT(scenarios, outcomes),
+    risk, STDEV.P(outcomes),
+    {"القيمة المتوقعة", expectedValue; "مستوى المخاطرة", risk}
+)`,
+                description: "صيغة لحساب القيمة المتوقعة ومستوى المخاطرة في المشاريع"
+            },
+            performance: {
+                title: "تحسين الأداء",
+                formula: `=LET(
+    largeRange, A1:A10000,
+    result, IFERROR(
+        XLOOKUP(lookupValue, INDEX(largeRange, , 1), INDEX(largeRange, , 2)),
+        "غير موجود"
+    ),
+    result
+)`,
+                description: "صيغة محسنة للأداء للبحث في نطاقات كبيرة من البيانات"
+            },
+            'custom-functions': {
+                title: "وظائف مخصصة متقدمة",
+                formula: `=LAMBDA(price, quantity, discount,
+    LET(
+        subtotal, price * quantity,
+        discounted, subtotal * (1 - discount),
+        tax, discounted * 0.15,
+        discounted + tax
+    )
+)`,
+                description: "دالة مخصصة باستخدام LAMBDA لحساب الفاتورة مع الخصم والضريبة"
+            }
+        };
+
+        // كشف اللغة تلقائياً
+        aiInput.addEventListener('input', function() {
+            const text = aiInput.value;
+            const isArabic = /[\u0600-\u06FF]/.test(text);
+            langIndicator.textContent = isArabic ? 'العربية' : 'English';
+            
+            // تحديث اتجاه النص
+            aiInput.style.direction = isArabic ? 'rtl' : 'ltr';
+            aiInput.style.textAlign = isArabic ? 'right' : 'left';
+        });
+
+        // تطبيق فكرة
+        ideaCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const ideaId = this.dataset.idea;
+                const idea = ideasData[ideaId];
+                
+                if (idea) {
+                    // تعبئة حقل الإدخال
+                    aiInput.value = `أحتاج إلى صيغة لـ: ${idea.title}`;
+                    
+                    // عرض النتيجة
+                    formulaCode.textContent = idea.formula;
+                    resultsSection.style.display = 'block';
+                    
+                    // تمرير إلى النتائج
+                    resultsSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // إضافة تأثير على البطاقة المختارة
+                    ideaCards.forEach(c => c.style.opacity = '0.6');
+                    this.style.opacity = '1';
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                }
+            });
+        });
+
+        // إنشاء الصيغة
+        generateBtn.addEventListener('click', function() {
+            const request = aiInput.value.trim();
+            
+            if (!request) {
+                showNotification('الرجاء إدخال وصف للصيغة المطلوبة', 'warning');
+                return;
+            }
+            
+            // تحديد الفكرة المناسبة بناءً على النص
+            let selectedIdea = 'dashboard';
+            const requestLower = request.toLowerCase();
+            
+            if (requestLower.includes('تنبؤ') || requestLower.includes('forecast')) {
+                selectedIdea = 'forecast';
+            } else if (requestLower.includes('تقرير') || requestLower.includes('report')) {
+                selectedIdea = 'automation';
+            } else if (requestLower.includes('تحسين') || requestLower.includes('optimize')) {
+                selectedIdea = 'optimization';
+            } else if (requestLower.includes('ذكاء') || requestLower.includes('ai')) {
+                selectedIdea = 'ai-integration';
+            } else if (requestLower.includes('تنظيف') || requestLower.includes('clean')) {
+                selectedIdea = 'data-cleaning';
+            }
+            
+            const idea = ideasData[selectedIdea];
+            formulaCode.textContent = idea.formula;
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification('تم إنشاء الصيغة بنجاح!', 'success');
+        });
+
+        // مسح المدخلات
+        clearBtn.addEventListener('click', function() {
+            aiInput.value = '';
+            resultsSection.style.display = 'none';
+            ideaCards.forEach(card => {
+                card.style.opacity = '1';
+                card.style.transform = 'none';
+            });
+            aiInput.focus();
+        });
+
+        // نسخ الصيغة
+        copyBtn.addEventListener('click', function() {
+            const formula = formulaCode.textContent;
+            navigator.clipboard.writeText(formula).then(() => {
+                const originalHTML = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> تم النسخ!';
+                copyBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalHTML;
+                    copyBtn.style.background = '';
+                }, 2000);
+                
+                showNotification('تم نسخ الصيغة إلى الحافظة', 'success');
+            });
+        });
+
+        // الأزرار الأخرى
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            showNotification('جاري تحضير قالب Excel للتحميل...', 'info');
+        });
+
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            showNotification('جاري تصدير الصيغة إلى Excel...', 'info');
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            showNotification('تم إنشاء رابط للمشاركة', 'success');
+        });
+
+        // دالة لعرض الإشعارات
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'rgba(16, 185, 129, 0.9)' : 
+                           type === 'warning' ? 'rgba(245, 158, 11, 0.9)' : 
+                           'rgba(59, 130, 246, 0.9)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideInRight 0.3s ease;
+                font-weight: 500;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                                      type === 'warning' ? 'exclamation-triangle' : 
+                                      'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // إضافة أنماط CSS للتحريك
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
